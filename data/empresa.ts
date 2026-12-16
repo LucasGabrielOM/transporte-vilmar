@@ -19,9 +19,11 @@ export const empresa = {
 /** Consulta pública oficial: o cliente digita o RNTRC e vê a situação. */
 export const consultaAntt = "https://consultapublica.antt.gov.br/Site/ConsultaRNTRC.aspx";
 
-export const mapa =
-  "https://www.google.com/maps/search/?api=1&query=" +
-  encodeURIComponent(`${empresa.rua}, ${empresa.bairro}, ${empresa.cidade} - ${empresa.uf}, ${empresa.cep}`);
+/** Perfil da empresa no Google Maps. */
+export const mapa = "https://maps.app.goo.gl/hvvvhuhRJzHvnBnh6";
+
+/** Abre direto a janela de avaliação do perfil. */
+export const avaliar = "https://search.google.com/local/writereview?placeid=ChIJo2R9VqRJJ5UR-z-7atwc5Js";
 
 /** Para trocar o nome pela logo: salve o arquivo em public/logos/ e preencha `logo`
  *  (ex.: "/logos/agr.svg"). Use versão branca ou clara, porque a faixa é asfalto. */

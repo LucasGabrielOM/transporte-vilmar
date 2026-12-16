@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ExternalLink, MapPin } from "lucide-react";
+import { ExternalLink, MapPin, Star } from "lucide-react";
 import { IconeWhatsApp } from "@/components/icone-whatsapp";
 import { BotaoCotar } from "@/components/cotacao/botao-cotar";
 import { CotacaoRapida } from "@/components/cotacao/cotacao-rapida";
@@ -9,7 +9,7 @@ import { Conta, Entradas } from "@/components/ui/entrada";
 import { MapaRotas } from "@/components/ui/mapa-rotas";
 import { Passos, type Passo } from "@/components/ui/passos";
 import { ZapFixo } from "@/components/ui/zap-fixo";
-import { clientes, consultaAntt, empresa, mapa } from "@/data/empresa";
+import { avaliar, clientes, consultaAntt, empresa, mapa } from "@/data/empresa";
 import { linkWhatsApp, type Cotacao } from "@/lib/cotacao";
 import { arquivo } from "@/lib/arquivo";
 
@@ -39,6 +39,7 @@ const dadosEstruturados = {
   telephone: `+${empresa.whatsapp}`,
   areaServed: "BR",
   taxID: empresa.cnpj,
+  hasMap: mapa,
   address: {
     "@type": "PostalAddress",
     streetAddress: `${empresa.rua}, ${empresa.bairro}`,
@@ -211,6 +212,10 @@ export default function Pagina() {
                 <a className="botao" href={oi} target="_blank" rel="noopener noreferrer"><IconeWhatsApp /> Chamar no WhatsApp</a>
                 <a className="botao botao-vazado" href={mapa} target="_blank" rel="noopener noreferrer"><MapPin size={20} aria-hidden /> Ver no mapa</a>
               </div>
+              <a className="mt-5 inline-flex min-h-11 items-center gap-2 text-lg font-semibold underline decoration-faixa decoration-2 underline-offset-4 hover:text-faixa"
+                href={avaliar} target="_blank" rel="noopener noreferrer">
+                <Star size={20} className="shrink-0 fill-faixa text-faixa" aria-hidden /> Já é cliente? Avalie no Google
+              </a>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={arquivo("/fotos/frente.webp")} width={1440} height={1610} loading="lazy" data-entra="caminhao" className="mx-auto w-full max-w-[580px]"
