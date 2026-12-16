@@ -1,0 +1,31 @@
+/** Gerado por scripts/mapa.py: capitais e rotas no mesmo desenho de public/mapa-brasil.svg. */
+export const quadro = { mapa: 608, largura: 644, altura: 621, origem: { x: 388.6, y: 517.9 } };
+
+export const capitais: { nome: string; x: number; y: number; rota: string; ordem: number; rotulo: string }[] = [
+  {"nome": "Porto Alegre", "x": 349.2, "y": 555.8, "rota": "M388.6 517.9Q374.9 543.2 349.2 555.8", "ordem": 0.91, "rotulo": "e"},
+  {"nome": "Curitiba", "x": 378.9, "y": 484.1, "rota": "M388.6 517.9Q378.3 502.5 378.9 484.1", "ordem": 0.59, "rotulo": ""},
+  {"nome": "São Paulo", "x": 418.8, "y": 454.7, "rota": "M388.6 517.9Q413.8 491.2 418.8 454.7", "ordem": 1.17, "rotulo": "e"},
+  {"nome": "Rio de Janeiro", "x": 470.7, "y": 444.8, "rota": "M388.6 517.9Q441.4 494.5 470.7 444.8", "ordem": 1.83, "rotulo": ""},
+  {"nome": "Belo Horizonte", "x": 459.5, "y": 398.1, "rota": "M388.6 517.9Q443.2 469.4 459.5 398.1", "ordem": 2.32, "rotulo": ""},
+  {"nome": "Vitória", "x": 514.0, "y": 404.4, "rota": "M388.6 517.9Q469.5 481.2 514.0 404.4", "ordem": 2.82, "rotulo": "d"},
+  {"nome": "Campo Grande", "x": 297.4, "y": 406.2, "rota": "M388.6 517.9Q325.1 476.7 297.4 406.2", "ordem": 2.4, "rotulo": ""},
+  {"nome": "Goiânia", "x": 379.2, "y": 347.6, "rota": "M388.6 517.9Q356.6 434.2 379.2 347.6", "ordem": 2.84, "rotulo": ""},
+  {"nome": "Brasília", "x": 399.2, "y": 333.5, "rota": "M388.6 517.9Q423.4 427.4 399.2 333.5", "ordem": 3.08, "rotulo": "d"},
+  {"nome": "Cuiabá", "x": 275.5, "y": 330.7, "rota": "M388.6 517.9Q302.1 442.4 275.5 330.7", "ordem": 3.64, "rotulo": "e"},
+  {"nome": "Salvador", "x": 541.9, "y": 289.7, "rota": "M388.6 517.9Q501.7 428.3 541.9 289.7", "ordem": 4.58, "rotulo": "d"},
+  {"nome": "Aracaju", "x": 563.5, "y": 257.6, "rota": "M388.6 517.9Q517.7 415.7 563.5 257.6", "ordem": 5.23, "rotulo": ""},
+  {"nome": "Maceió", "x": 583.7, "y": 238.2, "rota": "M388.6 517.9Q530.9 409.3 583.7 238.2", "ordem": 5.68, "rotulo": ""},
+  {"nome": "Recife", "x": 595.6, "y": 212.9, "rota": "M388.6 517.9Q540.9 398.6 595.6 212.9", "ordem": 6.14, "rotulo": "e"},
+  {"nome": "João Pessoa", "x": 596.4, "y": 198.4, "rota": "M388.6 517.9Q543.6 391.4 596.4 198.4", "ordem": 6.35, "rotulo": ""},
+  {"nome": "Natal", "x": 591.8, "y": 177.7, "rota": "M388.6 517.9Q544.6 380.3 591.8 177.7", "ordem": 6.61, "rotulo": ""},
+  {"nome": "Fortaleza", "x": 541.3, "y": 145.5, "rota": "M388.6 517.9Q524.5 356.2 541.3 145.5", "ordem": 6.71, "rotulo": "c"},
+  {"nome": "Teresina", "x": 476.8, "y": 166.8, "rota": "M388.6 517.9Q488.9 356.5 476.8 166.8", "ordem": 6.03, "rotulo": ""},
+  {"nome": "São Luís", "x": 454.1, "y": 126.8, "rota": "M388.6 517.9Q483.9 332.9 454.1 126.8", "ordem": 6.61, "rotulo": ""},
+  {"nome": "Palmas", "x": 393.1, "y": 246.2, "rota": "M388.6 517.9Q434.3 382.8 393.1 246.2", "ordem": 4.53, "rotulo": ""},
+  {"nome": "Belém", "x": 390.5, "y": 110.1, "rota": "M388.6 517.9Q454.8 314.3 390.5 110.1", "ordem": 6.8, "rotulo": "c"},
+  {"nome": "Macapá", "x": 351.6, "y": 86.9, "rota": "M388.6 517.9Q301.1 308.3 351.6 86.9", "ordem": 7.21, "rotulo": ""},
+  {"nome": "Manaus", "x": 216.2, "y": 135.7, "rota": "M388.6 517.9Q241.2 354.4 216.2 135.7", "ordem": 6.99, "rotulo": "e"},
+  {"nome": "Boa Vista", "x": 206.3, "y": 43.4, "rota": "M388.6 517.9Q221.5 309.8 206.3 43.4", "ordem": 8.47, "rotulo": ""},
+  {"nome": "Porto Velho", "x": 157.4, "y": 224.0, "rota": "M388.6 517.9Q226.0 407.9 157.4 224.0", "ordem": 6.23, "rotulo": ""},
+  {"nome": "Rio Branco", "x": 98.2, "y": 242.9, "rota": "M388.6 517.9Q199.4 426.9 98.2 242.9", "ordem": 6.67, "rotulo": ""},
+];
