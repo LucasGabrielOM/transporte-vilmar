@@ -4,7 +4,7 @@ import { execSync } from "node:child_process";
 import { rmSync, writeFileSync } from "node:fs";
 
 const BASE = "/transporte-vilmar";
-const SITE = "https://lucasgabrielom.github.io/transporte-vilmar";
+const SITE = "https://www.transportevilmar.com.br"; // endereço oficial: a cópia do GitHub aponta para ele
 const roda = (cmd, cwd = ".") => execSync(cmd, { cwd, stdio: "inherit", env: { ...process.env, NEXT_PUBLIC_BASE: BASE, NEXT_PUBLIC_SITE: SITE } });
 const le = (cmd) => execSync(cmd, { encoding: "utf8" }).trim();
 

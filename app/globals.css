@@ -28,6 +28,8 @@ html { background: var(--color-noite); }
 .titulo { margin-left: -.05em; }
 :focus-visible { outline: 3px solid var(--color-cabine); outline-offset: 3px; }
 button, summary { cursor: pointer; }
+.duvida summary { list-style: none; }
+.duvida summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 @layer components {

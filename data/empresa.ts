@@ -49,3 +49,6 @@ export const clientes: { nome: string; logo?: string; altura?: number }[] = [
   { nome: "All Gym", logo: "/logos/allgym.webp", altura: 52 },
   { nome: "Brax Sports Assets", logo: "/logos/brax.webp", altura: 34 },
 ];
+
+/** Endereço oficial do site. Todo link que o Google e as IAs guardam aponta para cá. */
+export const site = (process.env.NEXT_PUBLIC_SITE ?? "https://www.transportevilmar.com.br").replace(/\/$/, "");

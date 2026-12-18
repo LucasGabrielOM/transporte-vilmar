@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ExternalLink, MapPin, Star } from "lucide-react";
+import { ChevronDown, ExternalLink, MapPin, Star } from "lucide-react";
 import { IconeWhatsApp } from "@/components/icone-whatsapp";
 import { BotaoCotar } from "@/components/cotacao/botao-cotar";
 import { CotacaoRapida } from "@/components/cotacao/cotacao-rapida";
@@ -9,7 +9,7 @@ import { Conta, Entradas } from "@/components/ui/entrada";
 import { MapaRotas } from "@/components/ui/mapa-rotas";
 import { Passos, type Passo } from "@/components/ui/passos";
 import { ZapFixo } from "@/components/ui/zap-fixo";
-import { avaliar, clientes, consultaAntt, empresa, mapa } from "@/data/empresa";
+import { avaliar, clientes, consultaAntt, empresa, mapa, site } from "@/data/empresa";
 import { linkWhatsApp, type Cotacao } from "@/lib/cotacao";
 import { arquivo } from "@/lib/arquivo";
 
@@ -32,22 +32,62 @@ const fotos = [
   { src: "/fotos/carga-caixas.webp", alt: "Baú do caminhão cheio de caixas de papelão empilhadas", texto: "Baú cheio de caixas, pronto para sair." },
 ];
 
+const duvidas: { p: string; r: string }[] = [
+  { p: "Vocês fazem frete para outros estados?", r: `Sim. Saímos de ${empresa.cidade}, ${empresa.uf}, e levamos para qualquer estado do Brasil.` },
+  { p: "Atendem Florianópolis, Palhoça e Biguaçu?", r: "Sim. Atendemos toda a Grande Florianópolis, o resto de Santa Catarina e as outras regiões do país." },
+  { p: "Como eu sei o preço do frete?", r: "Peça a cotação pelo site ou chame no WhatsApp. Diga de onde sai, para onde vai e o que é; se puder, mande fotos. Respondemos com o preço o mais rápido possível." },
+  { p: "Em que caminhão a carga vai?", r: `Em caminhão baú fechado, com plataforma hidráulica que levanta até ${(empresa.capacidadePlataformaKg ?? 2000).toLocaleString("pt-BR")} kg por vez. Serve para palete, máquina e aparelho de academia, mesmo onde não tem doca.` },
+  { p: "Vocês fazem mudança?", r: "Sim. Casa, apartamento ou escritório, na mesma cidade ou para outro estado." },
+  { p: "O que é frete exclusivo?", r: "O caminhão sai só com a sua carga e vai direto ao destino, sem parar para entregar a de outras pessoas." },
+  { p: "A empresa é registrada na ANTT?", r: `Sim. Nosso registro de transportador (RNTRC) é ${empresa.rntrc} e o CNPJ é ${empresa.cnpj}. Você pode conferir na consulta pública da ANTT.` },
+];
+
+const descricao = `Transportadora em ${empresa.cidade}, ${empresa.uf}, com ${empresa.anosDeFrete} anos fazendo frete e mais de ${empresa.empresasAtendidas} empresas atendidas. Leva cargas e mudanças para todo o Brasil em caminhão baú com plataforma hidráulica.`;
+
+// O que o Google e as IAs leem sobre a empresa: dados, serviços e as perguntas frequentes.
 const dadosEstruturados = {
   "@context": "https://schema.org",
-  "@type": "MovingCompany",
-  name: empresa.nome,
-  telephone: `+${empresa.whatsapp}`,
-  areaServed: "BR",
-  taxID: empresa.cnpj,
-  hasMap: mapa,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: `${empresa.rua}, ${empresa.bairro}`,
-    addressLocality: empresa.cidade,
-    addressRegion: empresa.uf,
-    postalCode: empresa.cep,
-    addressCountry: "BR",
-  },
+  "@graph": [
+    {
+      "@type": "MovingCompany",
+      "@id": `${site}/#empresa`,
+      name: empresa.nome,
+      description: descricao,
+      url: `${site}/`,
+      logo: `${site}/logo.png`,
+      image: [`${site}/capa.jpg`, `${site}/fotos/frente.webp`],
+      telephone: `+${empresa.whatsapp}`,
+      taxID: empresa.cnpj,
+      foundingDate: String(new Date().getFullYear() - empresa.anosDeFrete),
+      hasMap: mapa,
+      sameAs: [mapa],
+      priceRange: "Sob cotação",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: `${empresa.rua}, ${empresa.bairro}`,
+        addressLocality: empresa.cidade,
+        addressRegion: empresa.uf,
+        postalCode: empresa.cep,
+        addressCountry: "BR",
+      },
+      areaServed: [
+        ...["São José", "Florianópolis", "Palhoça", "Biguaçu"].map((name) => ({ "@type": "City", name })),
+        { "@type": "State", name: "Santa Catarina" },
+        { "@type": "Country", name: "Brasil" },
+      ],
+      contactPoint: { "@type": "ContactPoint", telephone: `+${empresa.whatsapp}`, contactType: "customer service", availableLanguage: "pt-BR" },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Serviços de frete",
+        itemListElement: cargas.map((c) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: c.nome, description: c.texto } })),
+      },
+    },
+    { "@type": "WebSite", "@id": `${site}/#site`, url: `${site}/`, name: empresa.nome, inLanguage: "pt-BR", publisher: { "@id": `${site}/#empresa` } },
+    {
+      "@type": "FAQPage",
+      mainEntity: duvidas.map((d) => ({ "@type": "Question", name: d.p, acceptedAnswer: { "@type": "Answer", text: d.r } })),
+    },
+  ],
 };
 
 const oi = linkWhatsApp(`Olá! Vim pelo site da ${empresa.nome}.`);
@@ -193,6 +233,23 @@ export default function Pagina() {
               <BotaoCotar className="botao mt-8">Cotar frete</BotaoCotar>
             </div>
             <MapaRotas />
+          </div>
+        </section>
+
+        <section id="duvidas" className="bg-white">
+          <div className="margem grid gap-8 py-16 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-24">
+            <h2 data-entra="titulo" className={titulo}>Perguntas frequentes</h2>
+            <div className="border-t-[3px] border-tinta">
+              {duvidas.map((d) => (
+                <details key={d.p} className="duvida group border-b border-aluminio">
+                  <summary className="flex min-h-11 items-center justify-between gap-4 py-5 text-lg font-bold leading-snug text-cabine">
+                    {d.p}
+                    <ChevronDown size={24} aria-hidden className="shrink-0 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="max-w-[60ch] pb-6 text-lg leading-relaxed text-tinta-suave">{d.r}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
